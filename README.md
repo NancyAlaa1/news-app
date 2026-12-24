@@ -8,7 +8,7 @@ A Flutter news application that displays news articles in a clean, easy-to-use i
 ![Home Screen](screenshots/home_screen.webp)
 
 ### News Details Screen
-![News Details Screen](screens/details_screen.webp)
+![Details Screen](screenshots/details_screen.webp)
 
 ## ✨ Features
 
