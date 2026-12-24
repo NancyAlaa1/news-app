@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/data/model/news_model.dart';
+import 'package:flutter_application_1/features/data/api/home_api_imp.dart';
 import 'package:flutter_application_1/features/data/repo/data_source/home_data_source_imp.dart';
 import 'package:flutter_application_1/features/data/repo/repo/home_repo_imp.dart';
+import 'package:flutter_application_1/features/domain/entities/news_entity.dart';
+import 'package:flutter_application_1/features/domain/use_case/get_articles_use_case.dart';
+import 'package:flutter_application_1/features/domain/use_case/get_news_use_case.dart';
 import 'package:flutter_application_1/features/presentation/view/screens/widgets/image_news.dart';
 import 'package:flutter_application_1/features/presentation/view_model/home_cubit.dart';
 import 'package:flutter_application_1/features/presentation/view_model/home_state.dart';
@@ -23,8 +26,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(title: Text("News")),
       body: BlocProvider(
-        create: (context) =>
-            HomeCubit(HomeRepoImp(HomeDataSourceImp()))..fetchNews(),
+        create: (context) {
+          final repo = HomeRepoImp(HomeDataSourceImp(HomeApiImp()));
+
+          final getNewsUseCase = GetNewsUseCase(repo);
+          final getArticlesUseCase = GetArticlesUseCase(repo);
+
+          return HomeCubit(getNewsUseCase, getArticlesUseCase)..fetchNews();
+        },
         child: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             if (state is HomeSuccess) {
@@ -42,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _successView(List<Article> articles) {
+  Widget _successView(List<ArticlesEntity> articles) {
     return ListView.builder(
       itemBuilder: (context, index) => ItemCardNews(article: articles[index]),
       itemCount: articles.length,
@@ -63,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
 class ItemCardNews extends StatelessWidget {
   const ItemCardNews({super.key, required this.article});
 
-  final Article article;
+  final ArticlesEntity article;
 
   @override
   Widget build(BuildContext context) {
@@ -73,14 +82,18 @@ class ItemCardNews extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ImageNews(image: article.urlToImage ?? imageTest),
+          ImageNews(
+            image: article.urlToImage.trim().isEmpty
+                ? imageTest
+                : article.urlToImage,
+          ),
           SizedBox(height: 10),
           Text(
-            article.author ?? "",
+            article.author.trim().isEmpty ? "Unknown Author" : article.author,
             style: Theme.of(context).textTheme.titleSmall,
           ),
           Text(
-            article.title ?? "",
+            article.title.trim().isEmpty ? "No Title" : article.title,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],

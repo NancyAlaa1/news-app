@@ -1,4 +1,4 @@
-import 'package:flutter_application_1/features/data/model/news_model.dart';
+import 'package:flutter_application_1/features/domain/entities/news_entity.dart';
 
 sealed class HomeState {}
 
@@ -7,7 +7,7 @@ class HomeInitial extends HomeState {}
 class HomeLoading extends HomeState {}
 
 class HomeSuccess extends HomeState {
-  List<Article> articles;
+  List<ArticlesEntity> articles;
   HomeSuccess(this.articles);
 }
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/data/model/news_model.dart';
+import 'package:flutter_application_1/features/domain/entities/news_entity.dart';
 import 'package:flutter_application_1/features/presentation/view/screens/home_screen.dart';
 import 'package:flutter_application_1/features/presentation/view/screens/widgets/image_news.dart';
 
 class ItemCardNews extends StatelessWidget {
   const ItemCardNews({super.key, required this.article});
-  final Article article;
+  final ArticlesEntity article;
 
   @override
   Widget build(BuildContext context) {
@@ -17,17 +17,16 @@ class ItemCardNews extends StatelessWidget {
         spacing: 10,
         children: [
           ImageNews(
-            image:
-                article.urlToImage == null || article.urlToImage!.trim().isEmpty
+            image: article.urlToImage.trim().isEmpty
                 ? imageTest
-                : article.urlToImage!,
+                : article.urlToImage,
           ),
           Text(
-            article.author ?? "",
+            article.author.trim().isEmpty ? "Unknown Author" : article.author,
             style: Theme.of(context).textTheme.titleSmall,
           ),
           Text(
-            article.title ?? "",
+            article.title.trim().isEmpty ? "No Title" : article.title,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
