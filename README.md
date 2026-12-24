@@ -1,17 +1,74 @@
-# flutter_application_1
+# 📰 News App
 
-A new Flutter project.
+A Flutter news application that displays news articles in a clean, easy-to-use interface. Users can browse the news feed and open an article to view its details.
 
-## Getting Started
+## 📱 Screenshots
 
-This project is a starting point for a Flutter application.
+### Home Screen
+![Home Screen](screenshots/home_screen.webp)
 
-A few resources to get you started if this is your first Flutter project:
+### News Details Screen
+![News Details Screen](screens/details_screen.webp)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## ✨ Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Display a list of news articles.
+- Show each article's image, title, and author.
+- Open an article to view its details.
+- Display the article description and content when available.
+- Handle loading, success, and error states.
+
+## 🛠️ Built With
+
+- Flutter
+- Dart
+- REST API
+- HTTP
+- Flutter Bloc (Cubit)
+- Clean Architecture
+
+## 🏗️ Project Structure
+
+The project is organized into three main layers:
+
+- **Data:** Handles API requests and converts API responses into app models.
+- **Domain:** Contains the app entities and repository contracts.
+- **Presentation:** Contains the screens and state management.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/NancyAlaa1/news-app.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd news-app
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+4. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+## 👩‍💻 Developer
+
+**Nancy Alaa**
